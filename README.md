@@ -138,9 +138,9 @@ Actual results from running `python extract.py` (`gemini-3.5-flash-lite`, `tempe
 | Invoice File | Field | Expected | Actual | Failure Type |
 | :--- | :--- | :--- | :--- | :--- |
 | `inv_09_ambiguous_date_multitotal.pdf` | `invoice_date` | `null` | `"2026-04-07"` | `hallucinated_when_null` |
-| `inv_10_messy_fax_lowres.png` | `invoice_number` | `"BMJ-860B/XI"` | `"BMJ-2405/XI"` | `wrong_value` |
-| `inv_10_messy_fax_lowres.png` | `invoice_date` | `"2026-11-08"` | `"2026-05-04"` | `wrong_value` |
-| `inv_10_messy_fax_lowres.png` | `due_date` | `"2026-11-22"` | `"2026-05-22"` | `wrong_value` |
+| `inv_10_messy_fax_lowres.png` | `invoice_number` | `"BMJ-860B/XI"` | `"BMJ-2026/XI"` | `wrong_value` |
+| `inv_10_messy_fax_lowres.png` | `invoice_date` | `"2026-11-08"` | `"2026-06-04"` | `wrong_value` |
+| `inv_10_messy_fax_lowres.png` | `due_date` | `"2026-11-22"` | `"2026-06-22"` | `wrong_value` |
 
 ### Failure Analysis
 
@@ -150,8 +150,8 @@ Actual results from running `python extract.py` (`gemini-3.5-flash-lite`, `tempe
 - **How to improve**: Add an explicit date-disambiguation rule in `SYSTEM_INSTRUCTION` specifying that slash-separated dates `XX/YY/YYYY` where both `XX ≤ 12` and `YY ≤ 12` without an explicit locale or unambiguous reference date must return `null`, or pair extraction with a deterministic post-validator that flags ambiguous date formats for human review.
 
 #### Failure Case 2 — Visual OCR Degradation & Confident Misreading Under Flash Glare (`inv_10_messy_fax_lowres.png`)
-- **What failed**: `invoice_number` (`"BMJ-860B/XI"` → `"BMJ-2405/XI"`), `invoice_date` (`"2026-11-08"` → `"2026-05-04"`), and `due_date` (`"2026-11-22"` → `"2026-05-22"`).
-- **Why it happened**: All three failed fields sit directly inside the upper-right **flash-glare overexposure zone**, combined with low-DPI JPEG compression (`0.54x`, quality 22), Gaussian blur, and perspective tilt. Because contrast collapsed in that region, the vision encoder misread faint glyphs (`860B` → `2405`, `08 Nov` → `04 May`, `22 Nov` → `22 May`) and **returned confident wrong values instead of abstaining with `null`**—even though the suffix `/XI` (Roman numeral 11 = November) contradicted May (`05`). Outside the glare region, the model succeeded on all three remaining fields (`vendor_name`, `currency`, and even the handwritten red-ink strikethrough revision `Rp 1.680.000` despite the coffee ring stain).
+- **What failed**: `invoice_number` (`"BMJ-860B/XI"` → `"BMJ-2026/XI"`), `invoice_date` (`"2026-11-08"` → `"2026-06-04"`), and `due_date` (`"2026-11-22"` → `"2026-06-22"`).
+- **Why it happened**: All three failed fields sit directly inside the upper-right **flash-glare overexposure zone**, combined with low-DPI JPEG compression (`0.54x`, quality 22), Gaussian blur, and perspective tilt. Because contrast collapsed in that region, the vision encoder misread faint glyphs (`860B` → `2026`, `08 Nov` → `04 Jun`, `22 Nov` → `22 Jun`) and **returned confident wrong values instead of abstaining with `null`**—even though the suffix `/XI` (Roman numeral 11 = November) contradicted June (`06`). Outside the glare region, the model succeeded on all three remaining fields (`vendor_name`, `currency`, and even the handwritten red-ink strikethrough revision `Rp 1.680.000` despite the coffee ring stain).
 - **How to improve**:
   1. Add a lightweight image quality gate and preprocessing pipeline before LLM inference (blur/glare detection, perspective deskewing, and CLAHE local contrast enhancement) to reject or flag severely overexposed scans.
   2. Add cross-field consistency checks (e.g., validating invoice date order/suffix hints) and per-field confidence/legibility flags so low-confidence scans route to human-in-the-loop review.
