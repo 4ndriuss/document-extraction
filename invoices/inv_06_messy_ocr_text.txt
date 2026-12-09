@@ -1,0 +1,21 @@
+***  CV   SINAR   TEKNIK   ABADI  ***
+Jl. Industri Raya No 7B  -  Bekasi   Timur   telp: 021-8899-4412
+----------------------------------------------------
+FAKTUR PENJUALAN  //  salinan arsip
+
+Kepada Yth:  PT  Sentosa  Properti
+lnvoice  N0  :   STA-9921/X       |   Tgl   :  28-10-2026
+Jatuh  Tempo :   11-11-2026       |   Status:  BELUM LUNAS
+
+Kode  |  Nama Barang             | Qty |   Harga       |  Jumlah
+------+--------------------------+-----+---------------+-------------
+MTR1  |  Kabel NYM 3x2.5mm 50m   |  4  | Rp   275.000  | Rp 1.100.000
+SW09  |  Saklar Seri Broco       | 20  | Rp    30.000  | Rp   600.000
+      |                          |     |               |
+   Subtota1   Barang ...........              Rp 1.700.000
+   Biaya Kirim / Ongkir ........              Rp   150.000
+   -------------------------------------------------------
+   TOTAL  KESELURUHAN  (IDR)  :               Rp 1.850.000
+   =======================================================
+catatan: barang yg sdh dibeli tdk dpt dikembalikan tanpa konfirmasi.
+trf BCA 542-091-8821 a/n CV Sinar Teknik Abadi

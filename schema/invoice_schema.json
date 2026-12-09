@@ -1,0 +1,85 @@
+{
+  "description": "Structured fields extracted from a single invoice document.\n\nStrict rule: If any field is missing, obscured, illegible, or cannot be\ndetermined directly from the document, its value MUST be ``None`` (JSON ``null``).\nNever guess or fabricate values.",
+  "properties": {
+    "invoice_number": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Exact invoice identifier printed on the document (e.g. 'INV-2026-0101'). Do NOT use a PO number, customer ID, or placeholder like 'N/A'. Return null if not present or illegible.",
+      "title": "Invoice Number"
+    },
+    "invoice_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Invoice issue date normalized to ISO 8601 format 'YYYY-MM-DD' (e.g. '2026-05-14'). Return null if missing, illegible, or ambiguous.",
+      "title": "Invoice Date"
+    },
+    "due_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Payment due date normalized to ISO 8601 format 'YYYY-MM-DD'. Must be an explicit calendar date (do not guess from vague terms like 'Upon receipt'). Return null if not stated or illegible.",
+      "title": "Due Date"
+    },
+    "vendor_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Name of the seller/company issuing the invoice (From / Seller / Billed By), NOT the buyer/recipient (Bill To). Return null if missing or illegible.",
+      "title": "Vendor Name"
+    },
+    "total_amount": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Final payable amount (Grand Total / Total Due / Total Tagihan) as a plain numeric value without currency symbols or thousand separators (e.g. 1320.0 or 4995000.0). Do NOT return subtotal or tax if the grand total is obscured or missing; return null instead of guessing.",
+      "title": "Total Amount"
+    },
+    "currency": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "3-letter uppercase ISO 4217 currency code (e.g. 'IDR', 'USD', 'EUR', 'SGD') explicitly indicated by a symbol or code on the invoice (e.g. Rp -> IDR, \u20ac -> EUR). Return null if no currency is indicated; do not guess from address.",
+      "title": "Currency"
+    }
+  },
+  "title": "InvoiceExtraction",
+  "type": "object"
+}

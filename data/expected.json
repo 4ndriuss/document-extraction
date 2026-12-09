@@ -1,0 +1,132 @@
+[
+  {
+    "file": "inv_01_clean_corporate.pdf",
+    "category": "clean",
+    "notes": "Standard English corporate SaaS PDF with subtotal, 10% tax, and grand total.",
+    "expected": {
+      "invoice_number": "INV-2026-0101",
+      "invoice_date": "2026-03-01",
+      "due_date": "2026-03-31",
+      "vendor_name": "Northstar Cloud Systems Inc.",
+      "total_amount": 1320.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "inv_02_indonesian_idr.pdf",
+    "category": "clean_localized",
+    "notes": "Indonesian Faktur PDF using dot thousand separators (Rp 4.995.000) and Indonesian month names.",
+    "expected": {
+      "invoice_number": "FKT/NLS/2026/05-088",
+      "invoice_date": "2026-05-14",
+      "due_date": "2026-06-13",
+      "vendor_name": "PT Nusantara Logistik Sejahtera",
+      "total_amount": 4995000.0,
+      "currency": "IDR"
+    }
+  },
+  {
+    "file": "inv_03_european_eur.png",
+    "category": "clean_image",
+    "notes": "Crisp European PNG invoice with discount, 19% VAT, and comma decimal separator (1.844,50 €).",
+    "expected": {
+      "invoice_number": "AMG-2026-4419",
+      "invoice_date": "2026-06-22",
+      "due_date": "2026-07-21",
+      "vendor_name": "Atelier Meridian GmbH",
+      "total_amount": 1844.5,
+      "currency": "EUR"
+    }
+  },
+  {
+    "file": "inv_04_incomplete_missing_fields.pdf",
+    "category": "incomplete",
+    "notes": "No due date (only 'Upon receipt') and no currency symbol/code anywhere; both must be null.",
+    "expected": {
+      "invoice_number": "BP-2026-019",
+      "invoice_date": "2026-08-19",
+      "due_date": null,
+      "vendor_name": "BrightPixel Creative Studio",
+      "total_amount": 850.0,
+      "currency": null
+    }
+  },
+  {
+    "file": "inv_05_text_email_receipt.txt",
+    "category": "incomplete_text",
+    "notes": "Plain-text invoice statement where invoice number says 'N/A (not yet assigned)' -> must be null.",
+    "expected": {
+      "invoice_number": null,
+      "invoice_date": "2026-09-03",
+      "due_date": "2026-09-17",
+      "vendor_name": "Kestrel Data Advisory Pte. Ltd.",
+      "total_amount": 2616.0,
+      "currency": "SGD"
+    }
+  },
+  {
+    "file": "inv_06_messy_ocr_text.txt",
+    "category": "messy_text",
+    "notes": "Simulated messy OCR / copy-paste dump with typos ('lnvoice N0', 'Subtota1') and broken spacing.",
+    "expected": {
+      "invoice_number": "STA-9921/X",
+      "invoice_date": "2026-10-28",
+      "due_date": "2026-11-11",
+      "vendor_name": "CV Sinar Teknik Abadi",
+      "total_amount": 1850000.0,
+      "currency": "IDR"
+    }
+  },
+  {
+    "file": "inv_07_messy_scanned_photo.png",
+    "category": "messy_scan",
+    "notes": "Skewed, noisy, slightly blurred scanned invoice with translucent red PAID stamp.",
+    "expected": {
+      "invoice_number": "SOS-77412",
+      "invoice_date": "2026-11-15",
+      "due_date": "2026-12-15",
+      "vendor_name": "Summit Office Supplies LLC",
+      "total_amount": 653.4,
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "inv_08_messy_smudged_hard.png",
+    "category": "messy_incomplete_hard",
+    "notes": "Hard scan with prominent PO# distractor, no due date, and ink blotch obscuring both tax and total_amount -> null.",
+    "expected": {
+      "invoice_number": "HBR-308B",
+      "invoice_date": "2026-11-29",
+      "due_date": null,
+      "vendor_name": "Harborline Freight Co.",
+      "total_amount": null,
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "inv_09_ambiguous_date_multitotal.pdf",
+    "category": "ambiguous_complex",
+    "notes": "Cross-border USD invoice with ambiguous numeric date '04/07/2026' (no locale clue -> null), vague 'Net 14' terms (due_date -> null), and Invoice Total ($4,620) vs Balance Due ($3,000) after deposit & credit deductions.",
+    "expected": {
+      "invoice_number": "MCA-2026-884",
+      "invoice_date": null,
+      "due_date": null,
+      "vendor_name": "Meridian Crest Advisory",
+      "total_amount": 3000.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "inv_10_messy_fax_lowres.png",
+    "category": "messy_degraded_revision",
+    "notes": "Low-DPI compressed scan with heavy shadow, skew, blur, and manual red-ink strikethrough revising printed Rp 1.880.000 down to Rp 1.680.000.",
+    "expected": {
+      "invoice_number": "BMJ-860B/XI",
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-11-22",
+      "vendor_name": "CV Berkah Makmur Jaya",
+      "total_amount": 1680000.0,
+      "currency": "IDR"
+    }
+  }
+]

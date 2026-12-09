@@ -1,0 +1,167 @@
+{
+  "overall": {
+    "correct": 56,
+    "total": 60,
+    "accuracy": 93.33,
+    "non_null_correct": 50,
+    "non_null_total": 53,
+    "non_null_accuracy": 94.34,
+    "null_correct": 6,
+    "null_total": 7,
+    "null_accuracy": 85.71
+  },
+  "per_field": {
+    "invoice_number": {
+      "correct": 9,
+      "total": 10,
+      "accuracy": 90.0
+    },
+    "invoice_date": {
+      "correct": 8,
+      "total": 10,
+      "accuracy": 80.0
+    },
+    "due_date": {
+      "correct": 9,
+      "total": 10,
+      "accuracy": 90.0
+    },
+    "vendor_name": {
+      "correct": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "total_amount": {
+      "correct": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "currency": {
+      "correct": 10,
+      "total": 10,
+      "accuracy": 100.0
+    }
+  },
+  "per_invoice": [
+    {
+      "file": "inv_01_clean_corporate.pdf",
+      "category": "clean",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_02_indonesian_idr.pdf",
+      "category": "clean_localized",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_03_european_eur.png",
+      "category": "clean_image",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_04_incomplete_missing_fields.pdf",
+      "category": "incomplete",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_05_text_email_receipt.txt",
+      "category": "incomplete_text",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_06_messy_ocr_text.txt",
+      "category": "messy_text",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_07_messy_scanned_photo.png",
+      "category": "messy_scan",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_08_messy_smudged_hard.png",
+      "category": "messy_incomplete_hard",
+      "correct": 6,
+      "total": 6,
+      "accuracy": 100.0,
+      "failed_fields": []
+    },
+    {
+      "file": "inv_09_ambiguous_date_multitotal.pdf",
+      "category": "ambiguous_complex",
+      "correct": 5,
+      "total": 6,
+      "accuracy": 83.33,
+      "failed_fields": [
+        "invoice_date"
+      ]
+    },
+    {
+      "file": "inv_10_messy_fax_lowres.png",
+      "category": "messy_degraded_revision",
+      "correct": 3,
+      "total": 6,
+      "accuracy": 50.0,
+      "failed_fields": [
+        "invoice_number",
+        "invoice_date",
+        "due_date"
+      ]
+    }
+  ],
+  "mismatches": [
+    {
+      "file": "inv_09_ambiguous_date_multitotal.pdf",
+      "category": "ambiguous_complex",
+      "field": "invoice_date",
+      "expected": null,
+      "actual": "2026-04-07",
+      "failure_type": "hallucinated_when_null"
+    },
+    {
+      "file": "inv_10_messy_fax_lowres.png",
+      "category": "messy_degraded_revision",
+      "field": "invoice_number",
+      "expected": "BMJ-860B/XI",
+      "actual": "BMJ-2026/XI",
+      "failure_type": "wrong_value"
+    },
+    {
+      "file": "inv_10_messy_fax_lowres.png",
+      "category": "messy_degraded_revision",
+      "field": "invoice_date",
+      "expected": "2026-11-08",
+      "actual": "2026-06-04",
+      "failure_type": "wrong_value"
+    },
+    {
+      "file": "inv_10_messy_fax_lowres.png",
+      "category": "messy_degraded_revision",
+      "field": "due_date",
+      "expected": "2026-11-22",
+      "actual": "2026-06-22",
+      "failure_type": "wrong_value"
+    }
+  ]
+}

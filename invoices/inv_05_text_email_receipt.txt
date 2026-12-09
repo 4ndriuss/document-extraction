@@ -1,0 +1,26 @@
+====================================================================
+                      BILLING STATEMENT (TEXT)
+====================================================================
+From:    Kestrel Data Advisory Pte. Ltd.
+         10 Anson Road, #18-04 International Plaza, Singapore 079903
+         billing@kestreladvisory.example
+
+To:      PT Maju Bersama Digital
+         Finance & Procurement Department
+
+Invoice Number:  N/A (not yet assigned by accounting)
+Issued Date:     September 3, 2026
+Payment Due:     September 17, 2026
+Currency:        SGD
+--------------------------------------------------------------------
+ITEMS
+--------------------------------------------------------------------
+1. Data Pipeline Architecture Review (12 hrs @ SGD 150.00)  SGD 1,800.00
+2. Executive Summary & Remediation Roadmap                  SGD   600.00
+--------------------------------------------------------------------
+Subtotal:                                                   SGD 2,400.00
+GST (9%):                                                   SGD   216.00
+====================================================================
+TOTAL PAYABLE:                                              SGD 2,616.00
+====================================================================
+Please remit payment via FAST / GIRO within 14 days of issue date.
